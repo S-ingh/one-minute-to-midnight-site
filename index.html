@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>One Minute to Midnight &amp; Make Midnight — Three.js Holiday Film &amp; Interactive Fireworks</title>
+    <meta
+      name="description"
+      content="Watch One Minute to Midnight, an original 48-second Three.js holiday film, and choreograph your own sky drawing and fireworks show in Make Midnight inside the same snowy 3D city."
+    />
+    <script type="module" crossorigin src="./assets/main-DM7Dh_fN.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/filmDirector--YWt-RMA.js">
+    <link rel="stylesheet" crossorigin href="./assets/main-B-OXO9f2.css">
+  </head>
+  <body>
+    <!-- Shared 3D Holiday City Canvas -->
+    <div id="viewport" aria-label="Interactive 3D winter holiday city"></div>
+    <div id="film-fade"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="top-bar">
+      <div class="brand-lockup">
+        <h1 class="brand-title">One Minute to Midnight</h1>
+        <span class="brand-sub">Holiday Film &amp; Interactive City</span>
+      </div>
+
+      <nav class="mode-tabs" aria-label="Experience mode">
+        <button id="tab-interactive" class="tab-btn active" type="button">Make Midnight</button>
+        <button id="tab-film" class="tab-btn" type="button">Watch Film (48s)</button>
+      </nav>
+
+      <div class="header-actions">
+        <button id="btn-mute" class="icon-btn" type="button" aria-pressed="false">Sound: On</button>
+        <button id="btn-toggle-panel" class="icon-btn" type="button">Hide Controls</button>
+      </div>
+    </header>
+
+    <!-- Status Banner (Shared Link Restored / Copied / Active Show) -->
+    <div id="status-banner" class="status-banner hidden" role="status" aria-live="polite"></div>
+
+    <!-- Countdown Overlay -->
+    <div id="countdown-hud" class="countdown-hud hidden" aria-live="polite">
+      <div id="countdown-label" class="countdown-label">Approaching Midnight</div>
+      <div id="countdown-number" class="countdown-number">3</div>
+    </div>
+
+    <!-- Make Midnight Interactive Control Panel -->
+    <aside id="control-panel" class="control-panel" aria-label="Make Midnight choreography controls">
+      <section>
+        <div class="section-header">
+          <h2 class="section-title">1. Launch Locations</h2>
+          <span class="section-hint">Pick up to 3 in order</span>
+        </div>
+        <div id="location-grid" class="location-grid"></div>
+        <div class="order-strip">
+          <span id="order-sequence-text" class="order-sequence-text">Order: 1. River Barges → 2. Clock Tower</span>
+          <button id="btn-clear-locs" class="text-link-btn" type="button">Clear</button>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-header">
+          <h2 class="section-title">2. Sky Finale Drawing</h2>
+          <span class="section-hint">Santa traces your line</span>
+        </div>
+        <div class="preset-row">
+          <button id="preset-star" class="preset-btn active" type="button" data-preset="star">★ Star</button>
+          <button id="preset-heart" class="preset-btn" type="button" data-preset="heart">♥ Heart</button>
+          <button id="preset-spark" class="preset-btn" type="button" data-preset="spark">✦ Spark</button>
+        </div>
+        <div class="draw-pad-wrap">
+          <canvas id="draw-canvas" width="440" height="275" aria-label="Draw one continuous sky line with mouse or finger"></canvas>
+          <div class="draw-caption">
+            <span id="draw-mode-label">Preset: Star — or draw one continuous line</span>
+            <button id="btn-clear-draw" class="text-link-btn" type="button">Redraw</button>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <button id="btn-ring-bell" class="primary-cta" type="button">
+          Ring the Bell &amp; Launch Show
+        </button>
+      </section>
+
+      <section class="secondary-row">
+        <button id="btn-replay" class="secondary-btn" type="button">Replay Show</button>
+        <button id="btn-copy-link" class="secondary-btn" type="button">Copy Show Link</button>
+      </section>
+    </aside>
+
+    <button id="btn-show-panel-fab" class="panel-toggle-fab" type="button">Show Controls</button>
+
+    <!-- Viewpoint Switcher for Replay -->
+    <div id="viewpoint-bar" class="viewpoint-bar" role="group" aria-label="Replay camera viewpoints">
+      <span class="vp-label">Replay From</span>
+      <button id="vp-square" class="vp-btn" type="button" data-viewpoint="square">City Square</button>
+      <button id="vp-riverbank" class="vp-btn active" type="button" data-viewpoint="riverbank">Riverbank</button>
+      <button id="vp-rooftop" class="vp-btn" type="button" data-viewpoint="rooftop">Rooftop</button>
+    </div>
+
+    <!-- Film Player Overlay (Built-in MP4 Player + Download + Live 3D Option) -->
+    <main id="film-overlay" class="film-overlay hidden" aria-label="One Minute to Midnight film player">
+      <div class="film-card">
+        <div class="film-card-head">
+          <div>
+            <h2 class="film-heading">One Minute to Midnight</h2>
+            <div class="film-meta">48 seconds · Widescreen 16:9 · Procedural Three.js City &amp; Original Code-Generated Score</div>
+          </div>
+          <div class="film-actions">
+            <button id="btn-watch-live-3d" class="secondary-btn" type="button">Play Live in 3D</button>
+            <a
+              id="btn-download-mp4"
+              class="download-btn"
+              href="./media/one-minute-to-midnight.mp4"
+              download="one-minute-to-midnight.mp4"
+            >
+              Download MP4
+            </a>
+          </div>
+        </div>
+
+        <div class="video-stage">
+          <video
+            id="film-video"
+            controls
+            playsinline
+            preload="metadata"
+            src="./media/one-minute-to-midnight.mp4"
+          ></video>
+        </div>
+
+        <div id="chapter-strip" class="chapter-strip" aria-label="Film story beats"></div>
+      </div>
+    </main>
+
+    <!-- Live 3D Film Scrubber HUD -->
+    <div id="live-film-bar" class="live-film-bar hidden">
+      <button id="btn-live-playpause" class="secondary-btn" type="button">Pause</button>
+      <input id="live-film-scrubber" type="range" min="0" max="48" step="0.05" value="0" aria-label="Film timeline" />
+      <span id="live-time-label" class="live-time-label">00:00 / 00:48</span>
+      <button id="btn-live-exit" class="secondary-btn" type="button">Back to Player</button>
+    </div>
+
+  </body>
+</html>
